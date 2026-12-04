@@ -5,9 +5,9 @@ go 1.26.0
 toolchain go1.27.4
 
 require (
-	github.com/charmbracelet/bubbles v1.0.0
-	github.com/charmbracelet/bubbletea v1.3.10
-	github.com/charmbracelet/lipgloss v1.1.0
+	github.com/charmbracelet/bubbles v1.0.1
+	github.com/charmbracelet/bubbletea v1.3.11
+	github.com/charmbracelet/lipgloss v1.1.1
 	// Intentionally pinned to a post-v0.3.0 snapshot — the latest upstream tag
 	// is v0.3.0, but nftui relies on ~4k lines of CT/rule/set marshalling work
 	// merged after it (and types/socket files absent from v0.3.0). go.sum
