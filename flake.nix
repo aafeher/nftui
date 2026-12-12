@@ -59,8 +59,8 @@
           # until the printed value lands here. That mismatch is the *expected*
           # bootstrap for a dependency bump, not a flake regression; the
           # `gomod` group in .github/dependabot.yml keeps it to one re-pin per
-          # batch. Current value covers golang.org/x/sys v0.50.0 + x/text v0.44.0.
-          vendorHash = "sha256-VwceToLcmoMYDBO7qdnivkWRSJTWA22wRuuerJ0m1Bo=";
+          # batch. Current value covers bubbletea v1.3.11 + golang.org/x/sys v0.51.0.
+          vendorHash = "sha256-k912ZLKkoirOkj0CP+IWAXMX2sw0DW5yOW4psDtEfAs=";
 
           # buildGoModule defaults to CGO_ENABLED=0, which is what we want —
           # a static binary matching the Goreleaser output. `-s -w` matches
