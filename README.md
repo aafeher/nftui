@@ -132,9 +132,9 @@ is welcome to adopt the reference [`packaging/aur/PKGBUILD`](packaging/aur/PKGBU
 
 **Gentoo:** the repo is a standard Go module, so `go build -o nftui .` is the
 simplest path. Two community-maintainable reference ebuilds are provided for a
-local overlay: [`nftui-1.2.1.ebuild`](packaging/gentoo/nftui-1.2.1.ebuild)
+local overlay: [`nftui-1.2.2.ebuild`](packaging/gentoo/nftui-1.2.2.ebuild)
 builds from source via `go-module.eclass`, and
-[`nftui-bin-1.2.1.ebuild`](packaging/gentoo/nftui-bin-1.2.1.ebuild) installs the
+[`nftui-bin-1.2.2.ebuild`](packaging/gentoo/nftui-bin-1.2.2.ebuild) installs the
 prebuilt release binary; install one or the other (they share `/usr/bin/nftui`
 and block each other). See
 [`packaging/gentoo/README.md`](packaging/gentoo/README.md) for overlay setup.
@@ -168,7 +168,7 @@ A [`Dockerfile`](Dockerfile) builds a small (~17 MB) image that bundles the
 ```bash
 docker build -t nftui:local .
 # versioned build (sets `nftui --version`):
-docker build -t nftui:1.2.1 --build-arg VERSION=1.2.1 .
+docker build -t nftui:1.2.2 --build-arg VERSION=1.2.2 .
 ```
 
 nftui manages the **host** ruleset, so the container needs the host network
@@ -653,6 +653,11 @@ to date:
   Plus man-page flag-drift tests, an animated demo in every README, refreshed
   Go dependencies (Go 1.26+ to build from source), and release binaries built
   with Go 1.27.4.
+
+- **v1.2.2** (2026-12-12) — Go 1.27.5 security update: binaries rebuilt with
+  Go 1.27.5 for GO-2026-7038 (`encoding/json`), plus patch updates of the
+  Charm TUI libraries and `golang.org/x/sys` and an Alpine 3.25 base for the
+  Docker image; no functional changes.
 
 ## License
 

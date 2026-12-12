@@ -141,9 +141,9 @@ kiadás tarball fölött).
 **Gentoo:** a repó egy szabványos Go modul, így a `go build -o nftui .` a
 legegyszerűbb út. Két közösségileg karbantartható referencia-ebuild áll
 rendelkezésre egy helyi overlayhez: a
-[`nftui-1.2.1.ebuild`](packaging/gentoo/nftui-1.2.1.ebuild) forrásból épít a
+[`nftui-1.2.2.ebuild`](packaging/gentoo/nftui-1.2.2.ebuild) forrásból épít a
 `go-module.eclass`-szal, a
-[`nftui-bin-1.2.1.ebuild`](packaging/gentoo/nftui-bin-1.2.1.ebuild) pedig az
+[`nftui-bin-1.2.2.ebuild`](packaging/gentoo/nftui-bin-1.2.2.ebuild) pedig az
 előre elkészített kiadási binárist telepíti; az egyiket vagy a másikat
 telepítsd (osztoznak a `/usr/bin/nftui`-n és blokkolják egymást). Az overlay
 beállításához lásd a
@@ -178,7 +178,7 @@ tartalmazza az `nft(8)` CLI-t, amelyre az nftui futásidőben szükségel:
 ```bash
 docker build -t nftui:local .
 # verziózott build (beállítja az `nftui --version`-t):
-docker build -t nftui:1.2.1 --build-arg VERSION=1.2.1 .
+docker build -t nftui:1.2.2 --build-arg VERSION=1.2.2 .
 ```
 
 Az nftui a **host** szabálykészletét kezeli, így a konténernek szüksége van a
@@ -717,6 +717,11 @@ mérföldkövek:
   figyelő tesztek, animált demó minden README-ben, frissített Go-függőségek
   (forrásból fordításhoz Go 1.26+), és Go 1.27.4-gyel fordított release
   binárisok.
+
+- **v1.2.2** (2026-12-12) — Go 1.27.5 biztonsági frissítés: a binárisok Go
+  1.27.5-tel készülnek a GO-2026-7038 (`encoding/json`) miatt; emellett a
+  Charm TUI könyvtárak és a `golang.org/x/sys` patch-frissítése, valamint
+  Alpine 3.25 alap a Docker image-hez; funkcionális változás nincs.
 
 ## Licenc
 

@@ -143,9 +143,9 @@ mantenedor de la comunidad es bienvenido a adoptar el
 **Gentoo:** el repositorio es un módulo Go estándar, así que
 `go build -o nftui .` es la vía más simple. Se proporcionan dos ebuilds de
 referencia mantenibles por la comunidad para un overlay local:
-[`nftui-1.2.1.ebuild`](packaging/gentoo/nftui-1.2.1.ebuild) compila desde el
+[`nftui-1.2.2.ebuild`](packaging/gentoo/nftui-1.2.2.ebuild) compila desde el
 código fuente vía `go-module.eclass`, y
-[`nftui-bin-1.2.1.ebuild`](packaging/gentoo/nftui-bin-1.2.1.ebuild) instala el
+[`nftui-bin-1.2.2.ebuild`](packaging/gentoo/nftui-bin-1.2.2.ebuild) instala el
 binario precompilado de la release; instala uno u otro (comparten
 `/usr/bin/nftui` y se bloquean mutuamente). Consulta
 [`packaging/gentoo/README.md`](packaging/gentoo/README.md) para configurar el
@@ -179,7 +179,7 @@ incluye la CLI `nft(8)` que nftui necesita en ejecución:
 ```bash
 docker build -t nftui:local .
 # build con versión (fija `nftui --version`):
-docker build -t nftui:1.2.1 --build-arg VERSION=1.2.1 .
+docker build -t nftui:1.2.2 --build-arg VERSION=1.2.2 .
 ```
 
 nftui gestiona el conjunto de reglas del **host**, así que el contenedor
@@ -740,6 +740,12 @@ fecha:
   de manual documenten cada flag, una demo animada en cada README,
   dependencias de Go actualizadas (Go 1.26+ para compilar desde el código
   fuente) y binarios de release compilados con Go 1.27.4.
+
+- **v1.2.2** (2026-12-12) — actualización de seguridad a Go 1.27.5: los
+  binarios se compilan con Go 1.27.5 por GO-2026-7038 (`encoding/json`),
+  además de actualizaciones de parche de las bibliotecas TUI de Charm y de
+  `golang.org/x/sys`, y una base Alpine 3.25 para la imagen Docker; sin
+  cambios funcionales.
 
 ## Licencia
 
