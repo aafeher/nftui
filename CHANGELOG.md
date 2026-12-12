@@ -7,6 +7,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Changed
+
+- `golang.org/x/net` updated 0.62.0 → 0.64.0 (indirect, via `mdlayher/netlink`), clearing GO-2026-7051 (excessive CPU in IDNA processing) and GO-2026-7052 (excessive CPU in HTTP/2 trailer handling). Neither was reachable — nftui links only `x/net/bpf` from the module, and source-mode `govulncheck` (the CI lane) reported both as "modules you require, but your code doesn't appear to call". Module-level matchers report them anyway: the OpenSSF Scorecard Vulnerabilities check matches at module level, and `govulncheck -mode=binary` flagged both on the **stripped** v1.2.2 release binary, because without a symbol table it falls back to module level (the same source built unstripped scanned clean). Only `x/net` moves; `flake.nix` `vendorHash` re-pinned in the same change.
+
 ## [1.2.2] - 2026-12-12 — Go 1.27.5 security update
 
 A security and maintenance release. The binaries are rebuilt with Go 1.27.5, which fixes GO-2026-7038 in `encoding/json`; the published v1.2.1 binaries carry Go 1.27.4. Also: patch updates of the Charm TUI libraries and `golang.org/x/sys`, and an Alpine 3.25 runtime base for the Docker image. No functional changes.
