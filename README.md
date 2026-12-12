@@ -536,7 +536,7 @@ its sub-actions run different releases) and every Go module (each batch needs
 one matching `vendorHash` re-pin).
 
 The Go toolchain comes from `go.mod` via `actions/setup-go` with
-`go-version-file: go.mod`: the `toolchain` line (currently `go1.27.4`) picks
+`go-version-file: go.mod`: the `toolchain` line (currently `go1.27.5`) picks
 the exact version CI and the release build use, while the `go` line stays the
 minimum for building from source. Without a `toolchain` line setup-go would
 install exactly the `go` line's version — the oldest supported release, not a

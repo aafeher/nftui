@@ -603,7 +603,7 @@ verschiedene Releases fahren) und alle Go-Module (jeder Stapel braucht ein
 passendes `vendorHash`-Neufestnageln).
 
 Die Go-Toolchain stammt aus `go.mod` via `actions/setup-go` mit
-`go-version-file: go.mod`: Die `toolchain`-Zeile (derzeit `go1.27.4`) legt die
+`go-version-file: go.mod`: Die `toolchain`-Zeile (derzeit `go1.27.5`) legt die
 exakte Version für CI und Release-Build fest, während die `go`-Zeile das
 Minimum zum Bauen aus den Quellen bleibt. Ohne `toolchain`-Zeile würde setup-go
 genau die Version der `go`-Zeile installieren — die älteste unterstützte, keine
