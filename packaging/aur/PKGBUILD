@@ -27,12 +27,11 @@ provides=('nftui')
 conflicts=('nftui')
 source_x86_64=("nftui-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/nftui_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("nftui-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/nftui_${pkgver}_linux_arm64.tar.gz")
-# SKIP placeholders: the v1.2.2 release tarballs do not exist until the tag's
-# release workflow publishes them. Immediately after the release, pin the real
-# digests with `updpkgsums` (or copy them from the release's checksums.txt) —
-# never publish to the AUR with SKIP.
-sha256sums_x86_64=('SKIP')
-sha256sums_aarch64=('SKIP')
+# Pinned to the published v1.2.2 release tarballs (verified against
+# checksums.txt; equivalently produced by `updpkgsums`). Re-run updpkgsums on
+# every pkgver bump.
+sha256sums_x86_64=('c3c6ff26ea3958e866dc84dfdad324dce00c49582189bc737372eab9192da938')
+sha256sums_aarch64=('c7c6b4658a4bc1da8d1e6282058d8a08ed962793db7dcec62d80e5376a67b83e')
 
 package() {
 	install -Dm755 nftui "${pkgdir}/usr/bin/nftui"
