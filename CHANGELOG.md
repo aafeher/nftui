@@ -7,6 +7,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Security
+
+- **Go toolchain 1.27.4 → 1.27.5 for GO-2026-7038** ("excessive memory consumption from unused JSON errors in decoding in `encoding/json`", fixed in Go 1.27.5). `govulncheck` reports it as reachable through `json.Marshal` in the audit log (`nft/audit.go`) and `json.Unmarshal` in the catalog loader (`i18n/i18n.go`), and so failed the "Vulnerability scan" lane on `main` and on every open pull request. Neither path handles untrusted JSON: the audit log only encodes records nftui builds itself, and the catalogs are embedded at build time. The `toolchain` line in `go.mod`, the `Dockerfile` builder image (`golang:1.27.5-alpine`) and the README CI section (all seven languages) move to 1.27.5. The published v1.2.1 binaries were built with Go 1.27.4.
+
 ## [1.2.1] - 2026-11-22 — Payload field naming fixes & dependency refresh
 
 A maintenance release. Transport-header payload matches are now named from one shared table, so the chain list, the rule view and the `.nft` serializer agree, and the serializer no longer writes rules `nft` rejects (122 invalid shapes → 0); UDP-Lite's checksum-coverage field gets its real name. Also: man-page flag-drift tests, an animated demo in every README, a refreshed Go dependency set, and release binaries built with a current, patched Go toolchain (`toolchain go1.27.4`).

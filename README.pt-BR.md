@@ -595,7 +595,7 @@ diferentes) e todos os módulos Go (cada lote exige um refixamento de
 `vendorHash`).
 
 O toolchain do Go vem do `go.mod` via `actions/setup-go` com `go-version-file:
-go.mod`: a linha `toolchain` (atualmente `go1.27.4`) define a versão exata
+go.mod`: a linha `toolchain` (atualmente `go1.27.5`) define a versão exata
 usada pela CI e pelo build de release, enquanto a linha `go` continua sendo o
 mínimo para compilar a partir do código-fonte. Sem a linha `toolchain`, o
 setup-go instalaria exatamente a versão da linha `go` — a versão suportada mais
