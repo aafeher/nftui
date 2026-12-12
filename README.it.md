@@ -597,7 +597,7 @@ sotto-action girano su release diverse) e tutti i moduli Go (ogni lotto
 richiede un rifissaggio di `vendorHash`).
 
 La toolchain Go proviene da `go.mod` via `actions/setup-go` con
-`go-version-file: go.mod`: la riga `toolchain` (attualmente `go1.27.4`) fissa
+`go-version-file: go.mod`: la riga `toolchain` (attualmente `go1.27.5`) fissa
 la versione esatta usata dalla CI e dalla build di release, mentre la riga `go`
 resta il minimo per compilare dai sorgenti. Senza riga `toolchain`, setup-go
 installerebbe esattamente la versione della riga `go` — la più vecchia

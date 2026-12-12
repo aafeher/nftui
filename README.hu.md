@@ -589,7 +589,7 @@ al-action-jei eltérő kiadáson futnak) és az összes Go modul (egy köteg egy
 `vendorHash` újrapin-elést igényel).
 
 A Go toolchain a `go.mod`-ból jön az `actions/setup-go`-n keresztül a
-`go-version-file: go.mod`-dal: a `toolchain` sor (jelenleg `go1.27.4`) adja a
+`go-version-file: go.mod`-dal: a `toolchain` sor (jelenleg `go1.27.5`) adja a
 CI és a release build pontos verzióját, a `go` sor pedig a forrásból fordítás
 minimuma marad. `toolchain` sor nélkül a setup-go pontosan a `go` sor verzióját
 telepítené — a legrégebbi támogatott kiadást, nem egy foltozottat. Bármelyik
