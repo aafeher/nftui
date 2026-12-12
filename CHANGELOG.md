@@ -7,9 +7,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-12 — Go 1.27.5 security update
+
+A security and maintenance release. The binaries are rebuilt with Go 1.27.5, which fixes GO-2026-7038 in `encoding/json`; the published v1.2.1 binaries carry Go 1.27.4. Also: patch updates of the Charm TUI libraries and `golang.org/x/sys`, and an Alpine 3.25 runtime base for the Docker image. No functional changes.
+
 ### Security
 
 - **Go toolchain 1.27.4 → 1.27.5 for GO-2026-7038** ("excessive memory consumption from unused JSON errors in decoding in `encoding/json`", fixed in Go 1.27.5). `govulncheck` reports it as reachable through `json.Marshal` in the audit log (`nft/audit.go`) and `json.Unmarshal` in the catalog loader (`i18n/i18n.go`), and so failed the "Vulnerability scan" lane on `main` and on every open pull request. Neither path handles untrusted JSON: the audit log only encodes records nftui builds itself, and the catalogs are embedded at build time. The `toolchain` line in `go.mod`, the `Dockerfile` builder image (`golang:1.27.5-alpine`) and the README CI section (all seven languages) move to 1.27.5. The published v1.2.1 binaries were built with Go 1.27.4.
+
+### Changed
+
+- Go module updates: `github.com/charmbracelet/bubbles` 1.0.0 → 1.0.1, `github.com/charmbracelet/bubbletea` 1.3.10 → 1.3.11, `github.com/charmbracelet/lipgloss` 1.1.0 → 1.1.1 and `golang.org/x/sys` 0.50.0 → 0.51.0, with the matching `flake.nix` `vendorHash` re-pin.
+- The `Dockerfile` runtime stage moved from `alpine:3.24` to `alpine:3.25` (digest-pinned).
+- CI and release workflow pins refreshed: `github/codeql-action` 4.39.3 → 4.39.5, `ossf/scorecard-action` 2.5.0 → 2.6.0, `cachix/install-nix-action` 31.11.5 → 32.1.0 and `anchore/sbom-action/download-syft` 0.24.3 → 0.24.4 (the release SBOMs).
 
 ## [1.2.1] - 2026-11-22 — Payload field naming fixes & dependency refresh
 
@@ -300,7 +310,8 @@ IP6 Matches, TCP & UDP Transport Matches.
 - Footer help line always lists every available key binding in the current view — the "footer-completeness" invariant.
 - Custom UI components: `NumberInput` (numeric textinput with min/max bounds), `Select` (horizontal single-select), `MultiSelect` (horizontal checkboxes).
 
-[Unreleased]: https://github.com/aafeher/nftui/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/aafeher/nftui/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/aafeher/nftui/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/aafeher/nftui/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/aafeher/nftui/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/aafeher/nftui/compare/v1.0.0...v1.1.0
